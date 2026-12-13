@@ -1,0 +1,8 @@
+{
+  "scenario_id": "missing-role",
+  "roles": [2,1,1,1],
+  "edges": [
+    ["OBS1","OBS2"],["OBS1","ORI1"],["OBS1","DEC1"],["OBS1","ACT1"]
+  ],
+  "failed_nodes": ["ACT1"]
+}

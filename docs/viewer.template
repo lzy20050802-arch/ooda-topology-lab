@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>OODA · 拓扑实验浏览器</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f9;color:#162c43;font:16px/1.6 system-ui,"Microsoft Yahei",sans-serif}main{max-width:1140px;margin:auto;padding:26px}header{font-size:13px;letter-spacing:2px;color:#007367;font-weight:700}h1{margin:6px 0;font-size:clamp(24px,4vw,36px)}p{margin:6px 0 16px;color:#48617a}select,button{color:inherit;background:white;font:inherit;border-radius:9px;border:1px solid #c9d6de;padding:8px 14px;cursor:pointer}label{display:inline-block;margin:4px 15px 8px 0}section,article{display:grid;gap:12px;margin:12px 0}section{grid-template-columns:repeat(3,1fr)}article{grid-template-columns:2fr 1fr}button{text-align:left;padding:16px}button[aria-pressed=true]{border:2px solid #007769;background:#e5f6f2;padding:15px}strong{font-size:25px;display:block}small{color:#48617a}aside,figure{margin:0;padding:18px;background:white;border-radius:12px;min-width:0}svg{width:100%;display:block}pre,code{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 monospace}pre{max-height:210px;overflow:auto}summary{cursor:pointer;color:#007367}b{color:#006f61}hr{border:0;border-top:1px solid #e0e6ec;margin:14px 0}footer{font-size:14px;color:#48617a}@media(max-width:740px){main{padding:14px}article{grid-template-columns:1fr}section{gap:5px}button,button[aria-pressed=true]{padding:7px;font-size:13px}strong{font-size:20px}}
+</style><main><header>OODA TOPOLOGY LAB　 /　 M109.5g</header><h1>固定通信预算下，能找齐几张达标图？</h1>
+<p>切换条件和种子，再点选方法查看每张图的有向边及严格评价。共 36 组配对记录，完全离线。</p>
+<label>节点与边　<select id="condition"></select></label><label>种子　<select id="seed"></select></label>
+<section id="cards"></section><article><figure><svg id="graph" viewBox="0 0 680 495" role="img" aria-label="按角色分列的有向拓扑"></svg><small>绿色为根节点与直接广播边，蓝色为其余通信边。箭头指向接收方。</small></figure>
+<aside><label>严格评价序号　<select id="rank"></select></label><div id="numbers" aria-live="polite"></div><details><summary>查看边表和完整拓扑 ID</summary><pre id="edges"></pre></details></aside></article>
+<footer>目标 K 在 10 节点时为 4，在 21 节点时为 6。分母按目标槽位计，空缺也计入。时间为原实验 active seconds。6 个条件均已研究过，重复种子不代表新增条件。T 是模型时间，J 是误差能量。</footer></main>
+<script>
+const runs=__RUNS__;
+const el=id=>document.getElementById(id),conditions=el('condition'),seeds=el('seed'),rank=el('rank');
+let method=2;
+for(let i=0;i<6;i++){let u=runs.find(r=>r.i===i);conditions.add(new Option(u.n+' 节点 · '+u.m+' 边',i))}
+for(let s of new Set(runs.map(r=>r.seed)))seeds.add(new Option(s,s));
+conditions.value=1;seeds.value=110100;
+function unit(){return runs.find(r=>r.i===+conditions.value&&r.seed===+seeds.value)}
+function render(){
+ let r=unit(),k=r.n===10?4:6;
+ el('cards').replaceChildren();
+ r.methods.forEach((v,i)=>{let b=document.createElement('button');b.setAttribute('aria-pressed',i===method);
+ b.innerHTML=['简单平衡环','高级构造','自适应路由'][i]+'<strong>'+v.count+' / '+k+'</strong><small>评价 '+v.rows.length+' 张 · '+v.seconds.toFixed(3)+' s</small>';b.onclick=()=>{method=i;render()};el('cards').append(b)});
+ rank.replaceChildren();r.methods[method].rows.forEach((x,i)=>rank.add(new Option(i+1,i)));rank.disabled=!rank.length;draw()
+}
+function draw(){
+ let item=unit().methods[method],x=item.rows[+rank.value],g=el('graph');
+ if(!x){g.innerHTML='<text x="340" y="220" text-anchor="middle" fill="#49667a">该次未产生可评价的拓扑</text>';el('numbers').textContent='空槽位 · '+item.status;el('edges').textContent='';return}
+ let names=[...new Set(x.edges.flat())].sort(),p={},roles=['OBS','ORI','DEC','ACT'];
+ let svg='<defs>'+['#29a58e','#436ba5'].map((c,i)=>'<marker id="a'+i+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path fill="'+c+'" d="M0 0L10 5L0 10Z"/></marker>').join('')+'</defs>';
+ roles.forEach((role,i)=>{let a=names.filter(z=>z.startsWith(role)),u=73+178*i;
+ svg+='<text x="'+u+'" y="22" text-anchor="middle" fill="#60748a">'+['观察','研判','决策','行动'][i]+'</text>';
+ a.forEach((z,j)=>p[z]=[u,65+390*(j+.5)/a.length])});
+ for(let [u,v] of x.edges){let [a,b]=p[u],[c,d]=p[v],h=u==='OBS1'?0:1;
+ let bend=a===c?56:24,dist=Math.hypot(d-b,c-a),mx=(a+c)/2-(d-b)*bend/dist,my=(b+d)/2+(c-a)*bend/dist;
+ let t=26/Math.hypot(c-mx,d-my);
+ svg+='<path fill="none" stroke="'+['#29a58e','#436ba5'][h]+'" stroke-width="1.9" opacity=".85" marker-end="url(#a'+h+')" d="M'+a+' '+b+' Q'+mx+' '+my+' '+(c+t*(mx-c))+' '+(d+t*(my-d))+'"/>'}
+ for(let [z,[a,b]] of Object.entries(p))svg+='<circle cx="'+a+'" cy="'+b+'" r="24" fill="'+(z==='OBS1'?'#007766':'#173754')+'"/><text x="'+a+'" y="'+(b+4)+'" fill="white" font-size="13" text-anchor="middle">'+z+'</text>';
+ g.innerHTML=svg;
+ el('numbers').innerHTML='<strong>'+(x.task_qualified?'达标':'未达标')+'</strong><hr>'+[['删边存活率 R₁',x.R1,'≥ 0.35'],['收敛时间 T',x['T_0.02_math'],'≤ 4.2'],['误差能量 J',x.J_wc,'≤ 0.65']].map(([s,v,t])=>s+'　<b>'+v.toFixed(5)+'</b><br><small>要求 '+t+'</small>').join('<hr>')+'<hr>';
+ el('edges').textContent=x.edges.map(e=>e.join(' → ')).join('\n')+'\n\n'+x.topology_id
+}
+seeds.onchange=conditions.onchange=render;rank.onchange=draw;render()
+</script></html>

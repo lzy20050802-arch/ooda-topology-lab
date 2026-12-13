@@ -1,0 +1,9 @@
+{
+  "scenario_id": "nested-cut",
+  "roles": [3,1,1,1],
+  "edges": [
+    ["OBS1","OBS2"],["OBS2","OBS3"],["OBS2","OBS1"],
+    ["OBS1","ORI1"],["OBS1","DEC1"],["OBS1","ACT1"]
+  ],
+  "failed_edges": [["OBS1","OBS2"]]
+}

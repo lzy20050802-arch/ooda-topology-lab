@@ -1,0 +1,6 @@
+{
+  "roles": [1,1,1,1],
+  "edges": [
+    ["OBS1","ORI1"],["OBS1","DEC1"],["ORI1","ACT1"],["DEC1","ACT1"]
+  ]
+}
