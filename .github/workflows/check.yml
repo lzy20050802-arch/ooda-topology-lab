@@ -1,0 +1,37 @@
+name: Verify topology lab
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+      PYTHONUTF8: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m ruff check .
+      - run: python tools/release.py
+      - run: python -m pytest -q
+      - run: python -m experiments.audit
+      - run: python -m studio.build
+      - run: python -m experiments.report
+      - run: python tools/release.py
+      - run: python -m topolab generate --roles 3 3 2 2 --edges 17 --target 4 -o outputs/set.json
+      - run: python -m topolab analyze outputs/set.json --index 3 -o outputs/failures.json
+      - run: python -m topolab families --roles 3 3 2 2 --edges 17 --target 4 -o outputs/families.json
+      - run: python -m topolab harden --scenario S88_N14_C185_root -o outputs/cost.json
+      - run: python lab.py generate --roles 2 2 2 2 --edges 10
+      - run: python repair.py root
