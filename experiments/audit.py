@@ -8,10 +8,11 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter, defaultdict
+from copy import deepcopy
 from fractions import Fraction
 from hashlib import sha256
 import json
-from math import comb
+from math import comb, isclose
 from pathlib import Path
 from statistics import median
 
@@ -454,6 +455,23 @@ def audit(folder):
     )
 
 
+def verify_summary(result, recorded):
+    """Compare the snapshot, allowing platform roundoff in the energy residual."""
+    expected = deepcopy(recorded)
+    actual_numerics = result["recovery"]["numerics"]
+    expected_numerics = expected["recovery"]["numerics"]
+    actual_error = actual_numerics["max_energy_error"]
+    expected_error = expected_numerics["max_energy_error"]
+    expect(
+        0 <= actual_error < 1e-7
+        and 0 <= expected_error < 1e-7
+        and isclose(actual_error, expected_error, rel_tol=0.0, abs_tol=1e-12),
+        "summary recovery energy residual",
+    )
+    expected_numerics["max_energy_error"] = actual_error
+    expect(digest(result) == digest(expected), "summary")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=BASE / "benchmarks")
@@ -464,8 +482,5 @@ if __name__ == "__main__":
     if args.write:
         write(path, result)
     else:
-        expect(
-            digest(result) == digest(json.loads(path.read_text(encoding="utf-8"))),
-            "summary",
-        )
+        verify_summary(result, json.loads(path.read_text(encoding="utf-8")))
     print("Verified", json.dumps(result["sweep"]["counts"], sort_keys=True))
