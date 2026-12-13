@@ -1,0 +1,8 @@
+root,OBS1
+node,OBS1
+node,ORI1
+node,DEC1
+node,ACT1
+edge,OBS1,ORI1
+edge,ORI1,DEC1
+edge,DEC1,ACT1

@@ -1,0 +1,11 @@
+﻿feature_name,expected_direction,informative_edge_layer_count,expected_direction_edge_layer_count,median_pareto_minus_dominated_percentile_rank,pooled_replication,strict_cross_edge_replication,is_primary_control,edge_direction_support_fraction,replication_class
+follower_out_degree_mean,lower_in_candidate_pareto,7,6,-0.0431966252636513,True,False,False,0.8571428571428571,pooled_only
+grounded_condition_number_2,lower_in_candidate_pareto,7,4,-0.1623316560603819,True,False,False,0.5714285714285714,pooled_only
+grounded_inverse_frobenius_per_sqrt_follower,lower_in_candidate_pareto,7,3,0.0541105520201272,False,False,False,0.42857142857142855,not_pooled
+grounded_inverse_norm_2,lower_in_candidate_pareto,7,4,-0.1212076365250851,True,False,False,0.5714285714285714,pooled_only
+grounded_offdiagonal_frobenius_per_sqrt_follower,lower_in_candidate_pareto,7,6,-0.0431966252636513,True,False,True,0.8571428571428571,pooled_only
+grounded_singular_min,higher_in_candidate_pareto,7,4,0.121207636525085,True,False,False,0.5714285714285714,pooled_only
+grounded_symmetric_part_eigen_min,higher_in_candidate_pareto,7,4,0.0219982813842669,True,False,False,0.5714285714285714,pooled_only
+root_distance_max,lower_in_candidate_pareto,7,5,-0.0991922506054215,True,False,True,0.7142857142857143,pooled_only
+root_distance_mean,lower_in_candidate_pareto,7,4,-0.0991922506054215,True,False,False,0.5714285714285714,pooled_only
+root_outgoing_edge_share,higher_in_candidate_pareto,7,6,0.0431966252636512,True,False,True,0.8571428571428571,pooled_only

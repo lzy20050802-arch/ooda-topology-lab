@@ -1,0 +1,33 @@
+{
+  "name": "portfolio-development-v2",
+  "purpose": "Retrospective paired engineering comparison, separate from historical protocols",
+  "generation": {
+    "task": "fast_low_error",
+    "seeds": [121300,121301,121302,121303,121304,121305],
+    "methods": ["legacy", "cycle", "indexed"],
+    "conditions": [
+      {"roles":[3,3,2,2],"edges":[13,15,17],"target":4,"cap":8},
+      {"roles":[6,5,5,5],"edges":[25,35,50],"target":6,"cap":24}
+    ],
+    "strict_budget": "target",
+    "order": "rotate methods by seed index within each condition",
+    "time": "wall clock of the public in-process call, excluding imports, verification and serialization",
+    "measures": ["qualified count","target attained","distinct qualified labelled IDs","median wall seconds","paired time ratio","R2 as a tie-break within balanced broadcast coverage strata"]
+  },
+  "repair": {
+    "scenarios": "15 frozen Step88 inputs",
+    "methods": ["degree_first_repair","simple_star_repair","cut_repair"],
+    "seed": 8801,
+    "strict_cap": 8,
+    "measures": ["minimum edit count per scenario","proof gap","number of task successes","minimum cost with task"],
+    "policy": "all viable roots before a second proposal. Star and degree are Step88 implementations. No random replicates for deterministic cost minima."
+  },
+  "outages": {
+    "inputs": "all unique labelled graphs after deduplication of 504 archived strict records",
+    "orders": [1,2],
+    "reference": "fresh BFS for each deletion set",
+    "stress_graphs": [[12,25],[24,60],[48,120],[72,180]],
+    "timing_repeats": 5,
+    "measures": ["single and pair survival counts","per-node outages","minimal pair cuts","median wall seconds"]
+  }
+}

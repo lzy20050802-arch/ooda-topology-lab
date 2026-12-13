@@ -1,0 +1,7 @@
+seed,simple_qualified,uncached_qualified,cached_qualified,simple_status,uncached_status,cached_status,uncached_wall_seconds,cached_wall_seconds,wall_seconds_saved,archive_cache_hit,data_free_cache_hit,candidate_ids_equal,strict_rows_equal
+110200,6,6,6,target_k_reached,target_k_reached,target_k_reached,34.77593870000055,34.875577099999646,-0.09963839999909396,False,False,True,True
+110201,6,6,6,target_k_reached,target_k_reached,target_k_reached,34.75122639999972,0.11215639999863924,34.639070000001084,True,True,True,True
+110202,6,6,6,target_k_reached,target_k_reached,target_k_reached,34.74952320000011,0.12407480000183568,34.62544839999828,True,True,True,True
+110203,6,6,6,target_k_reached,target_k_reached,target_k_reached,34.69656319999922,0.14674139999988256,34.549821799999336,True,True,True,True
+110204,6,6,6,target_k_reached,target_k_reached,target_k_reached,34.730528300002334,0.10985280000022613,34.62067550000211,True,True,True,True
+110205,6,6,6,target_k_reached,target_k_reached,target_k_reached,34.735711000001174,0.11335440000038943,34.622356600000785,True,True,True,True

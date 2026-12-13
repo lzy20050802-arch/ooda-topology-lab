@@ -1,0 +1,6 @@
+method,joint_union_pareto_coverage_b32,joint_union_pareto_contribution_count_b32
+C3_HDA_OODA_ADAPTIVE,0.49867016257166624,17.26
+C3_HDF_OODA_STATIC,0.33816548141791164,12.22
+add_edges_only_repair,0.12413325741322592,4.026666666666666
+fixed_fault_router,0.15834116477633994,4.786666666666667
+legal_random_reconfiguration,0.04984224656942171,1.5533333333333332

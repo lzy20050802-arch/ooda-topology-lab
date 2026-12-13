@@ -1,0 +1,5 @@
+method,comparator,endpoint,win,tie,loss,unit_count,cross_protocol_pooling_with_step69,exact_M2_reproduction_claim_allowed
+T2A_open_related_adapter,legal_random,union_front_coverage,41,44,20,105,False,False
+T2A_open_related_adapter,root_free_nsga2,union_front_coverage,31,21,53,105,False,False
+T2A_open_related_adapter,legal_random,normalized_hypervolume,55,19,31,105,False,False
+T2A_open_related_adapter,root_free_nsga2,normalized_hypervolume,36,10,59,105,False,False

@@ -1,0 +1,26 @@
+{
+  "fast_low_error": {
+    "minimum_r1": [
+      35,
+      100
+    ],
+    "maximum_t": 4.2,
+    "maximum_j": 0.65
+  },
+  "balanced": {
+    "minimum_r1": [
+      65,
+      100
+    ],
+    "maximum_t": 4.8,
+    "maximum_j": 0.8
+  },
+  "robust": {
+    "minimum_r1": [
+      80,
+      100
+    ],
+    "maximum_t": 6.0,
+    "maximum_j": 1.0
+  }
+}
